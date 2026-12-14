@@ -18,6 +18,16 @@ final class SpySessionHandler implements SessionHandlerInterface
         return $this->calls;
     }
 
+    public function create_sid(): string
+    {
+        return 'session-id';
+    }
+
+    public function validateId($session_id): bool
+    {
+        return true;
+    }
+
     public function close(): bool
     {
         $this->record('close');

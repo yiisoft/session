@@ -5,6 +5,7 @@
 - Chg #93: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Enh #93: `SessionMiddleware` no longer falls back to `Lax` when the `samesite` cookie parameter is missing because
   it is required by `SessionInterface` (@vjik)
+- Enh #94: Add PHP 8.6 support (@dyaskur, @samdark)
 
 ## 3.0.3 September 30, 2026
 

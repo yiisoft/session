@@ -13,6 +13,16 @@ final class BadSessionHandler implements SessionHandlerInterface
 {
     public function __construct(private array $failAt = []) {}
 
+    public function create_sid(): string
+    {
+        return 'session-id';
+    }
+
+    public function validateId($session_id): bool
+    {
+        return true;
+    }
+
     public function close(): bool
     {
         return $this->getReturnValue('close');
