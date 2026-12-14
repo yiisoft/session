@@ -12,6 +12,8 @@ use function is_array;
  * Session-based implementation of flash messages, a special type of data, that is available only in the current request
  * and the next request. After that, it will be deleted automatically. Flash messages are particularly
  * useful for displaying confirmation messages.
+ *
+ * @phpstan-type Flashes = array{__counters: array<string, int>}&array<string, mixed>
  */
 final class Flash implements FlashInterface
 {
@@ -39,6 +41,11 @@ final class Flash implements FlashInterface
         return $flashes[$key];
     }
 
+    /**
+     * Returns all flash messages.
+     *
+     * @return array<string, mixed> A set of flash messages.
+     */
     public function getAll(): array
     {
         $flashes = $this->fetch();
@@ -66,7 +73,6 @@ final class Flash implements FlashInterface
     {
         $flashes = $this->fetch();
 
-        /** @psalm-suppress MixedArrayAssignment */
         $flashes[self::COUNTERS][$key] = $removeAfterAccess ? -1 : 0;
 
         $flashes[$key] = $value;
@@ -77,7 +83,6 @@ final class Flash implements FlashInterface
     {
         $flashes = $this->fetch();
 
-        /** @psalm-suppress MixedArrayAssignment */
         $flashes[self::COUNTERS][$key] = $removeAfterAccess ? -1 : 0;
 
         if (empty($flashes[$key])) {
@@ -135,15 +140,14 @@ final class Flash implements FlashInterface
         }
 
         $flashes[self::COUNTERS] = $counters;
+        /** @var Flashes $flashes */
         $this->save($flashes);
     }
 
     /**
      * Obtains flash messages. Updates counters once per session.
      *
-     * @return array Flash messages array.
-     *
-     * @psalm-return array{__counters:array<string,int>}&array
+     * @return Flashes Flash messages array.
      */
     private function fetch(): array
     {
@@ -154,14 +158,14 @@ final class Flash implements FlashInterface
             $this->updateCounters();
         }
 
-        /** @psalm-var array{__counters:array<string,int>}&array */
+        /** @var Flashes */
         return $this->session->get(self::FLASH_PARAM, []);
     }
 
     /**
      * Save flash messages into session.
      *
-     * @param array $flashes Flash messages to save.
+     * @param array<string, mixed> $flashes Flash messages to save.
      */
     private function save(array $flashes): void
     {

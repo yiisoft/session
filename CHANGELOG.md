@@ -2,6 +2,7 @@
 
 ## 3.0.4 under development
 
+- Chg #93: Replace Psalm with PHPStan (@dyaskur)
 - no changes in this release.
 
 ## 3.0.3 September 30, 2026

@@ -12,7 +12,6 @@
 [![Code Coverage](https://codecov.io/gh/yiisoft/session/graph/badge.svg?token=CAD0XO9JZM)](https://codecov.io/gh/yiisoft/session)
 [![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fyiisoft%2Fsession%2Fmaster)](https://dashboard.stryker-mutator.io/reports/github.com/yiisoft/session/master)
 [![static analysis](https://github.com/yiisoft/session/workflows/static%20analysis/badge.svg)](https://github.com/yiisoft/session/actions?query=workflow%3A%22static+analysis%22)
-[![type-coverage](https://shepherd.dev/github/yiisoft/session/coverage.svg)](https://shepherd.dev/github/yiisoft/session)
 
 The package implements a session service, [PSR-15](https://www.php-fig.org/psr/psr-15/) session middleware,
 and a flash message service which helps use one-time messages.

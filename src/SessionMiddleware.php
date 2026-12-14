@@ -121,7 +121,7 @@ final class SessionMiddleware implements MiddlewareInterface
 
     private function getSessionIdFromRequest(ServerRequestInterface $request): ?string
     {
-        /** @psalm-var array<string, string> $cookies */
+        /** @var array<string, string> $cookies */
         $cookies = $request->getCookieParams();
         return $cookies[$this->session->getName()] ?? null;
     }

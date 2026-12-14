@@ -12,10 +12,11 @@ use const PHP_SESSION_ACTIVE;
 /**
  * Session provides session data management and the related configurations.
  *
- * @psalm-import-type CookieParameters from SessionInterface
+ * @phpstan-import-type CookieParameters from SessionInterface
  *
- * @psalm-type SessionOptions = array{
+ * @phpstan-type SessionOptions = array{
  *     name?: string,
+ *     cache_limiter?: mixed,
  * }&array<string,mixed>
  */
 final class Session implements SessionInterface
@@ -31,7 +32,7 @@ final class Session implements SessionInterface
     private ?string $sessionId = null;
 
     /**
-     * @psalm-var SessionOptions
+     * @var SessionOptions
      */
     private array $options;
 
@@ -39,7 +40,7 @@ final class Session implements SessionInterface
      * @param array $options Session options. See {@link https://www.php.net/manual/en/session.configuration.php}.
      * @param SessionHandlerInterface|null $handler Session handler. If not specified, default PHP handler is used.
      *
-     * @psalm-param SessionOptions $options
+     * @param SessionOptions $options
      */
     public function __construct(array $options = [], ?SessionHandlerInterface $handler = null)
     {
@@ -75,9 +76,11 @@ final class Session implements SessionInterface
     public function close(): void
     {
         if ($this->isActive()) {
+            // Custom session save handler may throw an exception on write or close,
+            // which PHPStan cannot know about.
             try {
                 session_write_close();
-            } catch (Throwable $e) {
+            } catch (Throwable $e) { // @phpstan-ignore catch.neverThrown
                 throw new SessionException('Unable to close session.', (int) $e->getCode(), $e);
             }
         }
@@ -96,10 +99,9 @@ final class Session implements SessionInterface
 
         try {
             session_start($this->options);
-            /**
-             * @var string Without `id` parameter `session_id()` always returns string.
-             */
-            $this->sessionId = session_id();
+            /** @var string $sessionId Without `id` parameter `session_id()` always returns string. */
+            $sessionId = session_id();
+            $this->sessionId = $sessionId;
         } catch (Throwable $e) {
             throw new SessionException('Failed to start session.', (int) $e->getCode(), $e);
         }
@@ -121,10 +123,9 @@ final class Session implements SessionInterface
 
         try {
             if (session_regenerate_id(true)) {
-                /**
-                 * @var string Without `id` parameter `session_id()` always returns string.
-                 */
-                $this->sessionId = session_id();
+                /** @var string $sessionId Without `id` parameter `session_id()` always returns string. */
+                $sessionId = session_id();
+                $this->sessionId = $sessionId;
             }
         } catch (Throwable $e) {
             throw new SessionException('Failed to regenerate ID.', (int) $e->getCode(), $e);
@@ -142,7 +143,7 @@ final class Session implements SessionInterface
     {
         if ($this->isActive()) {
             /**
-             * @var string Without `name` parameter `session_name()` always returns string.
+             * @var non-falsy-string Without `name` parameter `session_name()` always returns string.
              */
             return session_name();
         }
@@ -153,6 +154,9 @@ final class Session implements SessionInterface
         return $this->options['name'] ?? session_name();
     }
 
+    /**
+     * @return array<string, mixed> All session data.
+     */
     public function all(): array
     {
         if ($this->getId() === null) {
@@ -160,7 +164,7 @@ final class Session implements SessionInterface
         }
 
         $this->open();
-        /** @var array $_SESSION */
+        /** @var array<string, mixed> $_SESSION */
 
         return $_SESSION;
     }
@@ -210,7 +214,6 @@ final class Session implements SessionInterface
 
     public function getCookieParameters(): array
     {
-        /** @psalm-var CookieParameters */
         return session_get_cookie_params();
     }
 
