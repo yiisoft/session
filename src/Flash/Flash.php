@@ -41,11 +41,6 @@ final class Flash implements FlashInterface
         return $flashes[$key];
     }
 
-    /**
-     * Returns all flash messages.
-     *
-     * @return mixed[] A set of flash messages.
-     */
     public function getAll(): array
     {
         $flashes = $this->fetch();
