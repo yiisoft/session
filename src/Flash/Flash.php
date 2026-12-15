@@ -13,7 +13,7 @@ use function is_array;
  * and the next request. After that, it will be deleted automatically. Flash messages are particularly
  * useful for displaying confirmation messages.
  *
- * @phpstan-type Flashes = array{__counters: array<string, int>}&array<string, mixed>
+ * @phpstan-type Flashes = array{__counters: int[], ...}
  */
 final class Flash implements FlashInterface
 {
@@ -44,7 +44,7 @@ final class Flash implements FlashInterface
     /**
      * Returns all flash messages.
      *
-     * @return array<string, mixed> A set of flash messages.
+     * @return mixed[] A set of flash messages.
      */
     public function getAll(): array
     {
@@ -130,7 +130,7 @@ final class Flash implements FlashInterface
             $counters = [];
         }
 
-        /** @var array<string, int> $counters */
+        /** @var int[] $counters */
         foreach ($counters as $key => $count) {
             if ($count > 0) {
                 unset($counters[$key], $flashes[$key]);

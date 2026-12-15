@@ -2,8 +2,11 @@
 
 ## 3.0.4 under development
 
-- Chg #93: Replace Psalm with PHPStan (@dyaskur)
-- no changes in this release.
+- Chg #93: Replace Psalm with PHPStan (@dyaskur, @vjik)
+- Enh #93: `SessionMiddleware` no longer falls back to `Lax` when the `samesite` cookie parameter is missing because
+  it is required by `SessionInterface` (@vjik)
+- Bug #93: PHPDoc return types of `SessionInterface::all()` and `FlashInterface::getAll()` changed to `mixed[]` because
+  PHP converts numeric string array keys to integers (@vjik)
 
 ## 3.0.3 September 30, 2026
 

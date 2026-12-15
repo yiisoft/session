@@ -90,7 +90,7 @@ final class SessionMiddleware implements MiddlewareInterface
             );
         }
 
-        $sameSite = $cookieParameters['samesite'] ?? 'Lax';
+        $sameSite = $cookieParameters['samesite'];
 
         $cookieParts = [$this->session->getName() . '=' . urlencode($sessionId)];
 

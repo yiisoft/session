@@ -78,7 +78,7 @@ interface SessionInterface
     public function getName(): string;
 
     /**
-     * @return array<string, mixed> All session data.
+     * @return mixed[] All session data.
      */
     public function all(): array;
 

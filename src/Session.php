@@ -37,10 +37,8 @@ final class Session implements SessionInterface
     private array $options;
 
     /**
-     * @param array $options Session options. See {@link https://www.php.net/manual/en/session.configuration.php}.
+     * @param SessionOptions $options Session options. See {@link https://www.php.net/manual/en/session.configuration.php}.
      * @param SessionHandlerInterface|null $handler Session handler. If not specified, default PHP handler is used.
-     *
-     * @param SessionOptions $options
      */
     public function __construct(array $options = [], ?SessionHandlerInterface $handler = null)
     {
@@ -155,7 +153,7 @@ final class Session implements SessionInterface
     }
 
     /**
-     * @return array<string, mixed> All session data.
+     * @return mixed[] All session data.
      */
     public function all(): array
     {
@@ -164,7 +162,6 @@ final class Session implements SessionInterface
         }
 
         $this->open();
-        /** @var array<string, mixed> $_SESSION */
 
         return $_SESSION;
     }
