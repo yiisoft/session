@@ -152,9 +152,6 @@ final class Session implements SessionInterface
         return $this->options['name'] ?? session_name();
     }
 
-    /**
-     * @return mixed[] All session data.
-     */
     public function all(): array
     {
         if ($this->getId() === null) {
