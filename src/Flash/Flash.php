@@ -71,7 +71,8 @@ final class Flash implements FlashInterface
         $flashes[self::COUNTERS][$key] = $removeAfterAccess ? -1 : 0;
 
         $flashes[$key] = $value;
-        $this->save($flashes);
+        // The "__counters" key is reserved for internal use and is not expected to be used as a flash message key.
+        $this->save($flashes); // @phpstan-ignore argument.type
     }
 
     public function add(string $key, $value = true, bool $removeAfterAccess = true): void
@@ -88,14 +89,16 @@ final class Flash implements FlashInterface
             $flashes[$key] = [$flashes[$key], $value];
         }
 
-        $this->save($flashes);
+        // The "__counters" key is reserved for internal use and is not expected to be used as a flash message key.
+        $this->save($flashes); // @phpstan-ignore argument.type
     }
 
     public function remove(string $key): void
     {
         $flashes = $this->fetch();
         unset($flashes[self::COUNTERS][$key], $flashes[$key]);
-        $this->save($flashes);
+        // The "__counters" key is reserved for internal use and is not expected to be used as a flash message key.
+        $this->save($flashes); // @phpstan-ignore argument.type
     }
 
     public function removeAll(): void
@@ -135,7 +138,7 @@ final class Flash implements FlashInterface
         }
 
         $flashes[self::COUNTERS] = $counters;
-        /** @var Flashes $flashes */
+
         $this->save($flashes);
     }
 
@@ -160,7 +163,7 @@ final class Flash implements FlashInterface
     /**
      * Save flash messages into session.
      *
-     * @param array<string, mixed> $flashes Flash messages to save.
+     * @param Flashes $flashes Flash messages to save.
      */
     private function save(array $flashes): void
     {
