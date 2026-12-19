@@ -1,5 +1,9 @@
 # Yii Session Change Log
 
+## 3.0.5 under development
+
+- no changes in this release.
+
 ## 3.0.4 December 19, 2026
 
 - Chg #93: Replace Psalm with PHPStan (@dyaskur, @vjik)
