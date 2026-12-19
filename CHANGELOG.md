@@ -1,6 +1,6 @@
 # Yii Session Change Log
 
-## 3.0.4 under development
+## 3.0.4 December 19, 2026
 
 - Chg #93: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Enh #93: `SessionMiddleware` no longer falls back to `Lax` when the `samesite` cookie parameter is missing because
