@@ -7,7 +7,7 @@ namespace Yiisoft\Session;
 /**
  * Session interface defines session data management API.
  *
- * @psalm-type CookieParameters = array{
+ * @phpstan-type CookieParameters = array{
  *     lifetime: int,
  *     path: string,
  *     domain: string,
@@ -78,7 +78,7 @@ interface SessionInterface
     public function getName(): string;
 
     /**
-     * @return array All session data.
+     * @return mixed[] All session data.
      */
     public function all(): array;
 
@@ -117,9 +117,7 @@ interface SessionInterface
     public function destroy(): void;
 
     /**
-     * @return array Parameters for a session cookie.
-     *
-     * @psalm-return CookieParameters
+     * @return CookieParameters Parameters for a session cookie.
      */
     public function getCookieParameters(): array;
 }

@@ -2,7 +2,9 @@
 
 ## 3.0.4 under development
 
-- no changes in this release.
+- Chg #93: Replace Psalm with PHPStan (@dyaskur, @vjik)
+- Enh #93: `SessionMiddleware` no longer falls back to `Lax` when the `samesite` cookie parameter is missing because
+  it is required by `SessionInterface` (@vjik)
 
 ## 3.0.3 September 30, 2026
 

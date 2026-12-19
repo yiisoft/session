@@ -12,6 +12,8 @@ use function is_array;
  * Session-based implementation of flash messages, a special type of data, that is available only in the current request
  * and the next request. After that, it will be deleted automatically. Flash messages are particularly
  * useful for displaying confirmation messages.
+ *
+ * @phpstan-type Flashes = array{__counters: int[], ...}
  */
 final class Flash implements FlashInterface
 {
@@ -66,18 +68,17 @@ final class Flash implements FlashInterface
     {
         $flashes = $this->fetch();
 
-        /** @psalm-suppress MixedArrayAssignment */
         $flashes[self::COUNTERS][$key] = $removeAfterAccess ? -1 : 0;
 
         $flashes[$key] = $value;
-        $this->save($flashes);
+        // The "__counters" key is reserved for internal use and is not expected to be used as a flash message key.
+        $this->save($flashes); // @phpstan-ignore argument.type
     }
 
     public function add(string $key, $value = true, bool $removeAfterAccess = true): void
     {
         $flashes = $this->fetch();
 
-        /** @psalm-suppress MixedArrayAssignment */
         $flashes[self::COUNTERS][$key] = $removeAfterAccess ? -1 : 0;
 
         if (empty($flashes[$key])) {
@@ -88,14 +89,16 @@ final class Flash implements FlashInterface
             $flashes[$key] = [$flashes[$key], $value];
         }
 
-        $this->save($flashes);
+        // The "__counters" key is reserved for internal use and is not expected to be used as a flash message key.
+        $this->save($flashes); // @phpstan-ignore argument.type
     }
 
     public function remove(string $key): void
     {
         $flashes = $this->fetch();
         unset($flashes[self::COUNTERS][$key], $flashes[$key]);
-        $this->save($flashes);
+        // The "__counters" key is reserved for internal use and is not expected to be used as a flash message key.
+        $this->save($flashes); // @phpstan-ignore argument.type
     }
 
     public function removeAll(): void
@@ -125,7 +128,7 @@ final class Flash implements FlashInterface
             $counters = [];
         }
 
-        /** @var array<string, int> $counters */
+        /** @var int[] $counters */
         foreach ($counters as $key => $count) {
             if ($count > 0) {
                 unset($counters[$key], $flashes[$key]);
@@ -135,15 +138,14 @@ final class Flash implements FlashInterface
         }
 
         $flashes[self::COUNTERS] = $counters;
+
         $this->save($flashes);
     }
 
     /**
      * Obtains flash messages. Updates counters once per session.
      *
-     * @return array Flash messages array.
-     *
-     * @psalm-return array{__counters:array<string,int>}&array
+     * @return Flashes Flash messages array.
      */
     private function fetch(): array
     {
@@ -154,14 +156,14 @@ final class Flash implements FlashInterface
             $this->updateCounters();
         }
 
-        /** @psalm-var array{__counters:array<string,int>}&array */
+        /** @var Flashes */
         return $this->session->get(self::FLASH_PARAM, []);
     }
 
     /**
      * Save flash messages into session.
      *
-     * @param array $flashes Flash messages to save.
+     * @param Flashes $flashes Flash messages to save.
      */
     private function save(array $flashes): void
     {

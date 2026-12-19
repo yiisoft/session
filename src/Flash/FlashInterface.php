@@ -24,7 +24,7 @@ interface FlashInterface
      * Returns all flash messages.
      * Flash messages will be automatically deleted in the next request.
      *
-     * @return array A set of flash messages. Key => message or key => [message1, message2] if {@see add()} was used.
+     * @return mixed[] A set of flash messages. Key => message or key => [message1, message2] if {@see add()} was used.
      */
     public function getAll(): array;
 
