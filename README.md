@@ -163,6 +163,9 @@ $session = new \Yiisoft\Session\Session([], $handler);
 ```
 
 Custom storage must implement `\SessionHandlerInterface`.
+On PHP 8.6, also implement `create_sid(): string` and `validateId(string $id): bool` to avoid warnings when PHP loads
+the class and deprecation notices when it registers the handler. The first method generates a new session ID.
+The second must check whether the supplied ID belongs to an existing session in your storage.
 
 ## Documentation
 

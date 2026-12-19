@@ -18,7 +18,7 @@ final class BadSessionHandler implements SessionHandlerInterface
         return 'session-id';
     }
 
-    public function validateId($session_id): bool
+    public function validateId(string $id): bool
     {
         return true;
     }
