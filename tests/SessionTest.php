@@ -194,7 +194,7 @@ final class SessionTest extends TestCase
     public function testCustomHandler(): void
     {
         $handler = new SpySessionHandler();
-        $session = $this->getSession([], $handler);
+        $session = $this->getSession(['gc_probability' => 0], $handler);
         $session->open();
         $session->close();
 
